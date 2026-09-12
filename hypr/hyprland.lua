@@ -7,11 +7,9 @@
 --                                                                                     
 -- dotfiles circa 2026
 
----@module 'hl'
-
 -- Monitors 
-hl.monitor({ output = "eDP-1",mode = "1920x1080@120",position = "0x0",scale = 1,})
--- monitor = HDMI-A-1,preferred,auto,1,mirror,eDP-1
+hl.monitor({ output = "eDP-1", mode = "1920x1080@120",position = "0x0",scale = 1,})
+hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "0x0", scale = 1, mirror = "eDP-1" })
 
 -- Envs 
 -- hl.env("XCURSOR_SIZE", "24")
