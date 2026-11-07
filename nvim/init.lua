@@ -829,6 +829,27 @@ vim.lsp.config("lua_ls", {
 -- Tailwindcss
 vim.lsp.enable("tailwindcss")
 
+-- Edge LSP
+vim.lsp.config("edge_ls", {
+  cmd = { "node", "/home/mindhunter/git_repos/edge-language-server/out/server.js", "--stdio" },
+  filetypes = { "edge" },
+  root_markers = { "adonisrc.ts", "package.json", ".git" },
+})
+
+vim.lsp.enable("edge_ls")
+
+vim.lsp.config("html", { filetypes = { "html", "edge" } })
+vim.lsp.config("tailwindcss", { filetypes = { "html", "edge" } })
+vim.lsp.config("emmet_ls", { filetypes = { "html", "edge" } })
+
+vim.filetype.add({ extension = { edge = "edge" } })
+
+vim.treesitter.language.register("html", "edge")
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "edge",
+  callback = function() vim.treesitter.start() end,
+})
 
 -- Disable diagnostics for LSPs
 -- vim.lsp.handlers["textDocument/publishDiagnostics"] = function() end
